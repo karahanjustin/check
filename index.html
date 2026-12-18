@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Website-Check | Westfalen Media</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Westfalen Media">
+<meta property="og:title" content="Ihr Website-Check">
+<meta property="og:description" content="Gemessene Befunde zu Ihrer Website, jeder Punkt mit Nachweis und zum Selbstprüfen.">
+<meta property="og:image" content="https://westfalen-media.de/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpolygon points='8,26 30,26 50.5,94 28.5,94' fill='%232a4bff'/%3E%3Cpolygon points='28.5,94 50.5,94 71,26 49,26' fill='%232a4bff'/%3E%3Cpolygon points='49,26 71,26 91.5,94 69.5,94' fill='%23111318'/%3E%3Cpolygon points='69.5,94 91.5,94 112,26 90,26' fill='%23111318'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; background: #f4f5f7; color: #111318;
+         font-size: 15px; line-height: 1.5; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 16px; }
+  .box { background: #fff; border: 1px solid #e3e5ea; border-radius: 10px; padding: 28px; max-width: 420px; width: 100%; }
+  svg { height: 30px; width: auto; display: block; margin-bottom: 18px; }
+  h1 { font-size: 18px; font-weight: 650; margin-bottom: 6px; }
+  p { color: #5b616e; }
+  p + p { margin-top: 10px; }
+  a { color: #2a4bff; text-decoration: none; }
+  button { font: inherit; background: #2a4bff; color: #fff; border: 0; border-radius: 7px; padding: 9px 16px; min-height: 40px; margin-top: 14px; cursor: pointer; }
+  #err, #retry { display: none; }
+  @media (max-width: 400px) { .box { padding: 22px 18px; } }
+</style>
+</head>
+<body>
+<div class="box">
+  <svg viewBox="0 20 183.0 80" role="img" aria-label="Westfalen Media"><defs><linearGradient id="wmg" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="26"><stop offset=".2" stop-color="#2a4bff"/><stop offset=".8" stop-color="#111318"/></linearGradient></defs><polygon points="0.00,26.00 22.00,26.00 42.50,94.00 20.50,94.00" fill="#2a4bff"/><polygon points="20.50,94.00 42.50,94.00 63.00,26.00 41.00,26.00" fill="#2a4bff"/><polygon points="41.00,26.00 63.00,26.00 83.50,94.00 61.50,94.00" fill="#2a4bff"/><polygon points="61.50,94.00 83.50,94.00 104.00,26.00 82.00,26.00" fill="url(#wmg)"/><polygon points="82.00,26.00 104.00,26.00 124.50,94.00 102.50,94.00" fill="#111318"/><polygon points="102.50,94.00 124.50,94.00 145.00,26.00 123.00,26.00" fill="#111318"/><polygon points="123.00,26.00 145.00,26.00 165.50,94.00 143.50,94.00" fill="#111318"/><rect x="175.5" y="20" width="7.5" height="80" fill="#2a4bff"/></svg>
+  <div id="wait" role="status"><h1>Website-Check</h1><p>Der Bericht wird geöffnet.</p></div>
+  <noscript><h1>Bitte JavaScript einschalten</h1><p>Der Bericht wird erst in Ihrem Browser entschlüsselt. Dafür muss JavaScript an sein.</p></noscript>
+  <div id="err" role="alert">
+    <h1 id="err-h">Dieser Link funktioniert nicht</h1>
+    <p id="err-p">Vielleicht wurde er beim Kopieren abgeschnitten. Der Link muss nach <b>/check/#</b> noch eine längere Zeichenfolge haben.</p>
+    <p>Rufen Sie gern an unter <a href="tel:+4917631614251">0176 31614251</a> oder schreiben Sie an
+      <a href="mailto:westfalenmedia.owl@gmail.com">westfalenmedia.owl@gmail.com</a>, dann schicke ich den Bericht neu.</p>
+    <p><a href="https://westfalen-media.de/">westfalen-media.de</a></p>
+    <button type="button" id="retry" onclick="location.reload()">Noch einmal versuchen</button>
+  </div>
+</div>
+<script>
+// Bewusst altes JavaScript: laeuft auch dort, wo der Hauptteil unten gar nicht erst startet.
+function wmFail(h, p, retry) {
+  document.getElementById('wait').style.display = 'none';
+  document.getElementById('err').style.display = 'block';
+  if (h) document.getElementById('err-h').textContent = h;
+  if (p) document.getElementById('err-p').textContent = p;
+  document.getElementById('retry').style.display = retry ? 'inline-block' : 'none';
+}
+(function () {
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if (location.protocol === 'http:' && !local) { location.replace('https://' + location.host + location.pathname + location.hash); return; }
+  if (!window.crypto || !window.crypto.subtle || !window.fetch || !window.Promise || !window.TextDecoder || !window.Uint8Array) {
+    wmFail('Ihr Browser ist zu alt für diesen Bericht',
+      'Der Bericht wird verschlüsselt übertragen und erst in Ihrem Browser geöffnet. Das kann dieser Browser nicht. Bitte öffnen Sie den Link in einem aktuellen Chrome, Safari, Firefox oder Edge.');
+    window.wmOld = true;
+    return;
+  }
+  // Falls der Hauptteil gar nicht startet (Syntax zu neu fuer diesen Browser), nicht ewig "wird geoeffnet" zeigen
+  setTimeout(function () {
+    var w = document.getElementById('wait');
+    if (w && w.style.display !== 'none') wmFail('Der Bericht lässt sich hier nicht öffnen', 'Bitte öffnen Sie den Link in einem aktuellen Chrome, Safari, Firefox oder Edge.', true);
+  }, 30000);
+})();
+</script>
+<script>
+'use strict';
+// Der Schluessel steht nur hinter dem # und wird nie an den Server geschickt.
+// Aus ihm folgt der Dateiname (SHA-256), mit ihm wird der Bericht im Browser entschluesselt.
+// document.open() entfernt alle Listener, deshalb nach dem Schreiben neu setzen.
+const onHash = () => addEventListener('hashchange', () => location.reload());
+onHash();
+const KEY_LEN = 22;   // 16 Byte, base64url ohne =
+// Aus WhatsApp, Mail oder Notizen kommen Links oft mit Leerzeichen, Zeilenumbruch, %20 oder Satzzeichen am Ende
+function cleanKey(hash) {
+  let s = String(hash || '').replace(/^#/, '');
+  try { s = decodeURIComponent(s); } catch (_) {}
+  return s.replace(/[^A-Za-z0-9_-]/g, '');
+}
+const toBytes = (k) => Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/') + '=='), c => c.charCodeAt(0));
+async function fetchBlob(id) {
+  const ctl = window.AbortController ? new AbortController() : null;
+  const t = ctl && setTimeout(() => ctl.abort(), 20000);
+  try { return await fetch('r/' + id + '.bin', { cache: 'no-cache', signal: ctl ? ctl.signal : undefined }); }
+  finally { if (t) clearTimeout(t); }
+}
+(async () => {
+  if (window.wmOld) return;
+  const k = cleanKey(location.hash);
+  if (!k) return wmFail('Dieser Link ist unvollständig', 'Nach /check/# fehlt der Schlüssel zum Bericht. Vielleicht wurde der Link beim Kopieren abgeschnitten.');
+  if (k.length < KEY_LEN) return wmFail('Dieser Link ist abgeschnitten', 'Dem Link fehlen am Ende ein paar Zeichen. Bitte den ganzen Link aus der Nachricht kopieren oder direkt antippen.');
+  try {
+    // Zu lang heisst meist: Text direkt hinter den Link geklebt. Die ersten 22 Zeichen sind der Schluessel.
+    const raw = toBytes(k.slice(0, KEY_LEN));
+    const id = [...new Uint8Array(await crypto.subtle.digest('SHA-256', raw))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+    let r;
+    try { r = await fetchBlob(id); }
+    catch (_) { return wmFail('Keine Verbindung', 'Der Bericht konnte gerade nicht geladen werden. Bitte die Internetverbindung prüfen und noch einmal versuchen.', true); }
+    if (r.status === 404) return wmFail('Bericht nicht gefunden', 'Zu diesem Link gibt es keinen Bericht. Vielleicht ist ein Zeichen falsch oder der Link wurde beim Kopieren verändert.');
+    if (!r.ok) return wmFail('Der Bericht ist gerade nicht erreichbar', 'Der Server antwortet mit Fehler ' + r.status + '. Bitte in ein paar Minuten noch einmal versuchen.', true);
+    const buf = new Uint8Array(await r.arrayBuffer());
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
+    let html = new TextDecoder().decode(plain);
+    // Der Bericht braucht keine Skripte. Diese Sperre gilt fuer alles, was im Bericht steht.
+    const csp = `<meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'">`;
+    html = /<head[^>]*>/i.test(html) ? html.replace(/<head([^>]*)>/i, `<head$1>${csp}`) : csp + html;
+    document.open(); document.write(html); document.close();
+    onHash();
+  } catch (e) {
+    wmFail('Der Bericht lässt sich nicht öffnen', 'Der Link passt nicht zum gespeicherten Bericht. Vielleicht wurde er beim Kopieren verändert.', !!(e && e.name === 'AbortError'));
+  }
+})();
+</script>
+</body>
+</html>
